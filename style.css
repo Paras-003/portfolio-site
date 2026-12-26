@@ -1,0 +1,230 @@
+/* ========== Theme ========== */
+:root {
+  color-scheme: dark;
+  --page: #0e151b;
+  --card: #151f27;
+  --ink: #e6eef3;
+  --mute: #9db0bd;
+  --line: #2a3945;
+  --accent: #5fd0c4;
+  --accent-2: #c792ea;
+  --soft: #163533;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: 'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ========== Base ========== */
+body {
+  background: var(--page) no-repeat;
+  background-image:
+    radial-gradient(900px 500px at 10% -5%, #5fd0c422, transparent),
+    radial-gradient(800px 500px at 95% 8%, #c792ea1c, transparent);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: clamp(1rem, .96rem + .2vw, 1.1rem);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; }
+h2 { font-size: 1.35rem; margin-bottom: 14px; }
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ========== Navigation ========== */
+.navbar { background: #0e151bd9; backdrop-filter: blur(10px); }
+.nav-link { font-weight: 600; }
+.navbar .nav-link.active { color: var(--accent); }
+.avatar {
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ========== Header ========== */
+header {
+  border-bottom: 3px solid;
+  border-image: linear-gradient(90deg, var(--accent), var(--accent-2), transparent) 1;
+}
+h1 {
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(90deg, var(--accent), #8ab4ff, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  font-weight: 800;
+}
+.role {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+  font-weight: 600;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact li { padding: 2px 12px; border: 1px solid var(--line); border-radius: 20px; }
+.contact a { color: var(--ink); text-decoration: none; }
+.contact a:hover { color: var(--accent); }
+.contact i { margin-right: 4px; color: var(--accent); }
+.hero-image {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+/* ========== Cards ========== */
+.panel {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #18242e, #131c24);
+  scroll-margin-top: 96px;
+}
+
+/* ========== Experience ========== */
+.company { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 20px; }
+.company h3 { margin: 0; color: var(--accent); font-size: 1.6rem; }
+.date { margin: 0; color: var(--mute); font-variant-numeric: tabular-nums; }
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline > li {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 26px 26px;
+  border-left: 2px solid var(--line);
+}
+.timeline > li:last-child { padding-bottom: 0; border-color: transparent; }
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card);
+}
+.timeline > li:first-child::before { background: var(--accent); }
+.timeline h4 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+.timeline ul { margin: 8px 0 0; padding-left: 18px; }
+.timeline ul li { margin-bottom: 6px; }
+.timeline ul li::marker { color: var(--accent); }
+
+/* ========== Skills ========== */
+dt { margin: 14px 0 6px; color: var(--mute); }
+dt:first-child { margin-top: 0; }
+dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+dd span { padding: 2px 10px; border-radius: 6px; background: var(--soft); font-size: .95em; }
+
+/* Desktop: Skills card fills the column down to Education, shown as a list */
+@media screen and (min-width: 992px) {
+  #skills { display: flex; flex-direction: column; height: 100%; }
+  #skills dl { display: flex; flex: 1; flex-direction: column; justify-content: space-between; margin: 0; }
+  #skills dt { margin-top: 18px; }
+  #skills dt:first-child { margin-top: 0; }
+  #skills dd { flex-direction: column; flex-wrap: nowrap; }
+  #skills dd span { display: list-item; margin-left: 18px; padding: 0; background: none; }
+  #skills dd span::marker { color: var(--accent); }
+  #skills dd span:hover { translate: 4px 0; background: none; color: var(--accent); }
+}
+
+/* ========== Education (horizontal) ========== */
+#education { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+#education h2 { width: 100%; }
+#education h3 { flex: 1 1 280px; margin: 0; font-size: 1.1rem; }
+#education p { margin: 0; }
+.cgpa { color: var(--accent); font: 800 1.6rem var(--display); }
+.cgpa small { color: var(--mute); font: 400 1rem var(--body); }
+
+/* ========== Footer ========== */
+.site-footer { padding: 20px 0; border-top: 1px solid var(--line); color: var(--mute); font-size: .95em; }
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.site-footer p { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.site-footer a { color: var(--ink); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+
+/* ========== CI/CD pipeline ========== */
+.pipeline { display: flex; align-items: center; gap: 6px; max-width: 460px; margin-top: 18px; font-size: .85rem; font-weight: 600; }
+.pipeline span { padding: 3px 10px; border: 1px solid var(--line); border-radius: 20px; }
+.pipeline b {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--line) 50%, var(--accent) 50%) 0 0 / 16px 2px;
+}
+
+/* ========== Network graphic ========== */
+.network { display: block; width: 100%; max-width: 300px; margin: 18px auto 0; }
+.network line { stroke: var(--accent); stroke-opacity: .4; stroke-dasharray: 4 6; }
+.network circle { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+
+/* ========== Animations (off when reduced motion is set) ========== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  header, .panel { animation: rise .6s ease-out backwards; }
+  .panel { transition: translate .25s, border-color .25s, box-shadow .25s; }
+  .panel:hover { translate: 0 -3px; border-color: var(--accent); box-shadow: 0 8px 24px #0006; }
+  dd span { transition: translate .2s, background-color .2s, color .2s; }
+  dd span:hover { translate: 0 -3px; background: var(--accent); color: var(--page); }
+  h2::after { animation: grow .9s .4s ease-out both; }
+  .timeline > li:first-child::before { animation: ring 2s infinite; }
+  .pipeline span { animation: stage 4s infinite; }
+  .pipeline span:nth-of-type(2) { animation-delay: 1s; }
+  .pipeline span:nth-of-type(3) { animation-delay: 2s; }
+  .pipeline span:nth-of-type(4) { animation-delay: 3s; }
+  .pipeline b { animation: flow .8s linear infinite; }
+  .network line { animation: signal 1.2s linear infinite; }
+  .network circle { animation: pulse 2s ease-in-out infinite; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes grow { from { width: 0; } }
+@keyframes ring { from { box-shadow: 0 0 0 0 #5fd0c499; } to { box-shadow: 0 0 0 10px #5fd0c400; } }
+@keyframes stage {
+  0%, 24% { border-color: var(--accent); background: var(--soft); color: var(--accent); }
+  25%, 100% { background: transparent; }
+}
+@keyframes flow { to { background-position: 16px 0; } }
+@keyframes signal { to { stroke-dashoffset: -20; } }
+@keyframes pulse { 50% { fill: var(--accent); } }
+
+/* ========== Print ========== */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :root {
+    color-scheme: light;
+    --page: #fff;
+    --card: #fff;
+    --ink: #000;
+    --mute: #333;
+    --line: #ccc;
+    --accent: #0b6e6a;
+    --soft: #eee;
+  }
+  body { background-image: none; font-size: 10.5pt; line-height: 1.4; }
+  .navbar, .hero-image, .pipeline, .network, .site-footer { display: none; }
+  h1 { background: none; color: var(--ink); }
+  .container { max-width: none; padding: 0 !important; }
+  .row { display: block; margin: 0; }
+  .row > * { width: 100%; margin: 0; padding: 0; }
+  main { display: block !important; }
+  .panel { margin-top: 14px; padding: 0; border: 0; background: none; }
+  h2, h3, h4 { break-after: avoid; }
+  .timeline ul li { break-inside: avoid; }
+}
