@@ -132,8 +132,7 @@ h1 {
 .points { padding-left: 18px; }
 .points li { margin-bottom: 6px; }
 .points li::marker { color: var(--accent); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.tags span { padding: 2px 10px; border-radius: 6px; background: var(--soft); font-size: .95em; }
+#projects h4 { margin: 16px 0 8px; font-size: 1.05rem; }
 
 /* ========== Skills ========== */
 dt { margin: 14px 0 6px; color: var(--mute); }
@@ -144,10 +143,11 @@ dd span { padding: 2px 10px; border-radius: 6px; background: var(--soft); font-s
 /* Desktop: Skills card fills the column down to Education, shown as a list */
 @media screen and (min-width: 992px) {
   #skills { display: flex; flex-direction: column; height: 100%; }
-  #skills dl { display: flex; flex: 1; flex-direction: column; justify-content: space-between; margin: 0; }
-  #skills dt { margin-top: 18px; }
+  #skills dl { display: flex; flex: 1; flex-direction: column; margin: 0; }
+  #skills dt { margin-top: 14px; }
   #skills dt:first-child { margin-top: 0; }
-  #skills dd { flex-direction: column; flex-wrap: nowrap; }
+  #skills dd { flex-direction: column; flex-wrap: nowrap; margin-bottom: auto; } /* spare height goes between groups */
+  #skills dd:last-of-type { margin-bottom: 0; }
   #skills dd span { display: list-item; margin-left: 18px; padding: 0; background: none; }
   #skills dd span::marker { color: var(--accent); }
   #skills dd span:hover { translate: 4px 0; background: none; color: var(--accent); }
